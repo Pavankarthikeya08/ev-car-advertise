@@ -1,0 +1,41 @@
+import React from 'react'
+import image1 from '../assets/image1.png'
+import image2 from  '../assets/image2.png'
+import image3 from '../assets/image3.png'
+import vedio1 from '../assets/video1.mp4'
+import './Back.css'
+function Back({index,putindex,plays,playit}) {
+   if(plays){
+        return(
+        <>
+        <video autoPlay loop muted className='back' onClick={()=>{plays?playit(false):playit(true)}}>
+            <source src={vedio1} type='video/mp4' ></source>
+        </video>
+        </>
+    )
+   }
+   else{
+   if(index==0){
+    return(
+        <>
+        <img src={image1} className='back' onClick={()=>{plays?playit(false):playit(true)}}/>
+        </>
+    )
+  }
+  else if(index==1){
+    return(
+        <>
+        <img src={image2} className='back' onClick={()=>{plays?playit(false):playit(true)}}/>
+        </>
+    )
+  }
+  else{
+    return(
+        <>
+        <img src={image3} className='back' onClick={()=>{plays?playit(false):playit(true)}}/>
+        </>
+    )
+  }
+  }
+}
+export default Back
